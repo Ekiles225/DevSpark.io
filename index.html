@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSpark - Desarrollo de Software y Soluciones Digitales</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins y Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script>
+        // Configuración personalizada de Tailwind CSS
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Roboto', 'sans-serif'],
+                        'heading': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#0A192F', // Azul oscuro
+                        'secondary': '#F8F9FA', // Blanco roto
+                        'accent': '#64FFDA', // Celeste/Turquesa
+                        'accent-hover': '#52D9C8',
+                        'light-text': '#CCD6F6',
+                        'dark-text': '#8892B0',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos adicionales para efectos y animaciones */
+        .section-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .section-fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Spinner de carga */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #64FFDA;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-primary font-sans text-light-text">
+
+    <!-- Header y Navegación -->
+    <header id="header" class="bg-primary/80 backdrop-blur-sm sticky top-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#inicio" class="text-2xl font-heading font-bold text-accent">DevSpark</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#servicios" class="hover:text-accent transition-colors duration-300">Servicios</a>
+                <a href="#portafolio" class="hover:text-accent transition-colors duration-300">Portafolio</a>
+                <a href="#nosotros" class="hover:text-accent transition-colors duration-300">Nosotros</a>
+                <a href="#contacto"
+                    class="bg-accent text-primary font-bold py-2 px-4 rounded hover:bg-accent-hover transition-colors duration-300">Contáctanos</a>
+            </div>
+            <!-- Menú Móvil -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Menú desplegable para móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary/95">
+            <a href="#servicios" class="block py-2 px-6 text-center hover:bg-slate-800">Servicios</a>
+            <a href="#portafolio" class="block py-2 px-6 text-center hover:bg-slate-800">Portafolio</a>
+            <a href="#nosotros" class="block py-2 px-6 text-center hover:bg-slate-800">Nosotros</a>
+            <a href="#contacto" class="block py-4 px-6 text-center bg-accent text-primary font-bold">Contáctanos</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Sección Inicio (Home) -->
+        <section id="inicio" class="min-h-screen flex items-center container mx-auto px-6 py-16">
+            <div class="max-w-3xl">
+                <p class="text-accent font-mono mb-4">Hola, somos DevSpark.</p>
+                <h1 class="text-4xl md:text-6xl font-bold font-heading text-white mb-4">Transformamos ideas en
+                    soluciones digitales de impacto.</h1>
+                <p class="text-lg text-dark-text mb-8">
+                    Creamos software a medida, aplicaciones móviles y plataformas web que impulsan el crecimiento de tu
+                    negocio. Combinamos tecnología de vanguardia con un diseño centrado en el usuario para ofrecerte
+                    resultados excepcionales.
+                </p>
+                <a href="#contacto"
+                    class="bg-accent text-primary font-bold py-3 px-8 rounded hover:bg-accent-hover transition-colors duration-300 text-lg">
+                    Solicita tu cotización
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Sección Servicios -->
+        <section id="servicios" class="py-20 bg-slate-900/50 section-fade-in">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading text-white mb-4">Nuestras Soluciones para tu
+                    Negocio</h2>
+                <p class="text-dark-text max-w-2xl mx-auto mb-12">Soluciones tecnológicas diseñadas para escalar tu
+                    negocio.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Tarjeta de Servicio 1 -->
+                    <div
+                        class="bg-primary p-8 rounded-lg text-left transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-accent mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-heading text-white mb-2">Desarrollo Web</h3>
+                        <p class="text-dark-text">Creamos sitios corporativos, e-commerce y landing pages rápidas,
+                            seguras y optimizadas para convertir visitantes en clientes.</p>
+                    </div>
+                    <!-- Tarjeta de Servicio 2 -->
+                    <div
+                        class="bg-primary p-8 rounded-lg text-left transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-accent mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-heading text-white mb-2">Aplicaciones Móviles</h3>
+                        <p class="text-dark-text">Desarrollamos aplicaciones nativas para iOS y Android que ofrecen una
+                            experiencia de usuario fluida y conectan tu marca con tu audiencia.</p>
+                    </div>
+                    <!-- Tarjeta de Servicio 3 -->
+                    <div
+                        class="bg-primary p-8 rounded-lg text-left transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-accent mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-heading text-white mb-2">Sistemas a Medida</h3>
+                        <p class="text-dark-text">Digitalizamos y automatizamos tus procesos con sistemas CRM y ERP
+                            personalizados, diseñados para las necesidades de tu empresa.</p>
+                    </div>
+                    <!-- Tarjeta de Servicio 4 -->
+                    <div
+                        class="bg-primary p-8 rounded-lg text-left transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-accent mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-heading text-white mb-2">Diseño UX/UI</h3>
+                        <p class="text-dark-text">Nos centramos en el usuario para crear interfaces intuitivas,
+                            atractivas y accesibles que garantizan una experiencia memorable.</p>
+                    </div>
+                    <!-- Tarjeta de Servicio 5 -->
+                    <div
+                        class="bg-primary p-8 rounded-lg text-left transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-accent mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-heading text-white mb-2">Mantenimiento y Soporte</h3>
+                        <p class="text-dark-text">Tu proyecto está en buenas manos. Ofrecemos planes de mantenimiento
+                            para que tu software esté siempre actualizado, seguro y funcionando.</p>
+                    </div>
+                    <!-- Tarjeta de Servicio 6 -->
+                    <div
+                        class="bg-primary p-8 rounded-lg text-left transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-accent mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-heading text-white mb-2">SEO y Marketing Digital</h3>
+                        <p class="text-dark-text">Hacemos que tu solución digital sea encontrada. Posicionamos tu web en
+                            buscadores y atraemos a tu público objetivo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Sección Portafolio -->
+        <section id="portafolio" class="py-20 section-fade-in">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading text-white text-center mb-12">Proyectos Recientes
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    <!-- Proyecto con carrusel 1 -->
+                    <div class="bg-slate-900/50 rounded-lg overflow-hidden group relative">
+                        <!-- Carrusel -->
+                        <div class="relative w-full h-64 overflow-hidden">
+                            <div class="flex transition-transform duration-500 ease-in-out" data-carousel>
+                                <img src="img/petalove/petalove1.png" class="w-full h-64 object-cover flex-shrink-0">
+                                <img src="img/petalove/petalove2.png" class="w-full h-64 object-cover flex-shrink-0">
+                                <img src="img/petalove/petalove3.png" class="w-full h-64 object-cover flex-shrink-0">
+                                <img src="img/petalove/petalove4.png" class="w-full h-64 object-cover flex-shrink-0">
+                                <img src="img/petalove/petalove5.png" class="w-full h-64 object-cover flex-shrink-0">
+                            </div>
+
+                            <!-- Botones -->
+                            <button
+                                class="absolute top-1/2 left-2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full"
+                                onclick="moveSlide(this, -1)">❮</button>
+                            <button
+                                class="absolute top-1/2 right-2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full"
+                                onclick="moveSlide(this, 1)">❯</button>
+                        </div>
+
+                        <!-- Texto -->
+                        <div class="p-6">
+                            <p class="text-accent text-sm mb-1">Petalove</p>
+                            <h3 class="text-2xl font-bold font-heading text-white mb-2">Sitio web de negocio de florería
+                            </h3>
+                            <p class="text-dark-text">Desarrollamos el sitio web oficial para una florería, con enfoque
+                                en una experiencia visual atractiva y
+                                una navegación intuitiva que facilita la compra de arreglos florales personalizados.
+                                <br>
+                                Diseñé el frontend con enfoque responsivo, asegurando compatibilidad total con
+                                dispositivos
+                                móviles y mejorando el tiempo de permanencia en la página. <br>
+                                Implementé funciones de catálogo dinámico, permitiendo a los usuarios explorar
+                                productos, filtrar
+                                por tipo de flor, ocasión o precio, y realizar pedidos fácilmente.
+                                .
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto con carrusel 2 -->
+                    <div class="bg-slate-900/50 rounded-lg overflow-hidden group relative">
+                        <!-- Carrusel -->
+                        <div class="relative w-full h-64 overflow-hidden">
+                            <div class="flex transition-transform duration-500 ease-in-out" data-carousel>
+                                <img src="img/prestamos/Captura de pantalla 2025-08-24 192926.png"
+                                    class="w-full h-64 object-cover flex-shrink-0">
+                                <img src="img/prestamos/Captura de pantalla 2025-08-24 193007.png"
+                                    class="w-full h-64 object-cover flex-shrink-0">
+                                <img src="img/prestamos/Captura de pantalla 2025-08-24 193100.png"
+                                    class="w-full h-64 object-cover flex-shrink-0">
+                                <img src="img/prestamos/Captura de pantalla 2025-08-24 193140.png"
+                                    class="w-full h-64 object-cover flex-shrink-0">
+                                <img src="img/prestamos/Captura de pantalla 2025-08-24 193207.png"
+                                    class="w-full h-64 object-cover flex-shrink-0">
+                            </div>
+
+                            <!-- Botones -->
+                            <button
+                                class="absolute top-1/2 left-2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full"
+                                onclick="moveSlide(this, -1)">❮</button>
+                            <button
+                                class="absolute top-1/2 right-2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full"
+                                onclick="moveSlide(this, 1)">❯</button>
+                        </div>
+
+                        <!-- Texto -->
+                        <div class="p-6">
+                            <p class="text-accent text-sm mb-1">Presta Facil</p>
+                            <h3 class="text-2xl font-bold font-heading text-white mb-2">Web Site para el resgrito de
+                                prestamo de dinero</h3>
+                            <p class="text-dark-text">Desarrollamos un sistema integral para la gestión de préstamos de
+                                dinero, optimizando el
+                                seguimiento de pagos, intereses y vencimientos. <br>
+                                Implementé el backend en Node.js con una arquitectura modular y segura, permitiendo
+                                operaciones CRUD eficientes para clientes, préstamos y transacciones. <br>
+                                Construí un panel administrativo en Angular, con visualizaciones claras y filtros
+                                dinámicos que
+                                facilitaron el control financiero y la toma de decisiones. <br>
+                                Integré control de acceso y autenticación por roles, garantizando la protección de datos
+                                sensibles
+                                y la trazabilidad de las operaciones.</p>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto con carrusel 3 -->
+                    <div class="bg-slate-900/50 rounded-lg overflow-hidden group relative">
+                        <!-- Carrusel -->
+                        <div class="relative w-full h-64 overflow-hidden">
+                            <div class="flex transition-transform duration-500 ease-in-out" data-carousel>
+                                <img src="img/Musica/mus1.png" class="w-full h-64 object-cover flex-shrink-0">
+                                <img src="img/Musica/mus2.png" class="w-full h-64 object-cover flex-shrink-0">
+                                <img src="img/Musica/mus3.png" class="w-full h-64 object-cover flex-shrink-0">
+                            </div>
+
+                            <!-- Botones -->
+                            <button
+                                class="absolute top-1/2 left-2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full"
+                                onclick="moveSlide(this, -1)">❮</button>
+                            <button
+                                class="absolute top-1/2 right-2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full"
+                                onclick="moveSlide(this, 1)">❯</button>
+                        </div>
+
+                        <!-- Texto -->
+                        <div class="p-6">
+                            <p class="text-accent text-sm mb-1">BeatS</p>
+                            <h3 class="text-2xl font-bold font-heading text-white mb-2">Aplicación de música funcional
+                                (2024 - actualidad)</h3>
+                            <p class="text-dark-text">Desarrollamos interfaces interactivas en Ionic Angular, mejorando
+                                la experiencia de usuario en la
+                                navegación y reproducción de música en tiempo real. <br>
+                                Diseñé e implementé el backend en Node.js, permitiendo una gestión eficiente de
+                                usuarios,
+                                catálogos musicales y listas de reproducción personalizadas. <br>
+                                Automaticé procesos de registro y análisis de actividad musical, lo que redujo los
+                                tiempos de
+                                respuesta del sistema en un 30%.
+                                .</p>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. Sección Nosotros -->
+        <section id="nosotros" class="py-20 bg-slate-900/50 section-fade-in">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold font-heading text-white mb-4">Sobre Nosotros</h2>
+                    <p class="text-dark-text max-w-3xl mx-auto mb-12">Somos un equipo de desarrolladores, diseñadores y
+                        estrategas apasionados por construir el futuro digital.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div>
+                        <h3 class="text-xl font-bold font-heading text-accent mb-2">Misión</h3>
+                        <p class="text-dark-text">Crear soluciones tecnológicas innovadoras y de alta calidad que
+                            impulsen el éxito de nuestros clientes en el mundo digital.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold font-heading text-accent mb-2">Visión</h3>
+                        <p class="text-dark-text">Ser la empresa líder en desarrollo de software a medida, reconocida
+                            por nuestra excelencia, confiabilidad y enfoque en el cliente.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold font-heading text-accent mb-2">Valores</h3>
+                        <p class="text-dark-text">Innovación, Calidad, Compromiso, Colaboración y Transparencia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Sección Testimonios / Clientes -->
+        <section id="testimonios" class="py-20 section-fade-in">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading text-white text-center mb-12">Lo que dicen
+                    nuestros clientes</h2>
+                <div class="max-w-3xl mx-auto bg-primary p-8 rounded-lg border border-slate-800">
+                    <p class="text-lg text-light-text italic mb-6">"Trabajar con DevSpark Company fue un cambio de juego
+                        para nosotros. Su equipo no solo entregó un producto excepcional, sino que también nos guió en
+                        cada paso del proceso. ¡Totalmente recomendados!"</p>
+                    <div class="text-right">
+                        <p class="font-bold text-white">Melina Villa</p>
+                    </div>
+                </div>
+
+                <div class="max-w-3xl mx-auto bg-primary p-8 rounded-lg border border-slate-800">
+                    <p class="text-lg text-light-text italic mb-6">"Su capacidad para entender nuestras necesidades y
+                        transformarlas en soluciones tecnológicas innovadoras nos sorprendió. Ahora contamos con una
+                        plataforma estable y escalable."</p>
+                    <div class="text-right">
+                        <p class="font-bold text-white">Juliana Zambrano</p>
+                    </div>
+                </div>
+
+                <div class="max-w-3xl mx-auto bg-primary p-8 rounded-lg border border-slate-800">
+                    <p class="text-lg text-light-text italic mb-6">"Gracias a DevSpark Company pudimos digitalizar todo
+                        nuestro sistema de ventas. El proceso fue ágil, claro y con un acompañamiento constante. Hoy
+                        nuestros clientes tienen una mejor experiencia."</p>
+                    <div class="text-right">
+                        <p class="font-bold text-white">Carlos Méndez</p>
+                    </div>
+                </div>
+
+                <div class="max-w-3xl mx-auto bg-primary p-8 rounded-lg border border-slate-800">
+                    <p class="text-lg text-light-text italic mb-6">"El profesionalismo y compromiso del equipo fue clave
+                        para el éxito de nuestro proyecto. Cumplieron con los tiempos y superaron nuestras expectativas
+                        en cada entrega."</p>
+                    <div class="text-right">
+                        <p class="font-bold text-white">Javier Ruiz</p>
+                    </div>
+                </div>
+
+                <div class="mt-16 text-center">
+                    <h3 class="text-lg font-semibold text-dark-text mb-6">Empresas que confían en nosotros</h3>
+                    <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-60">
+                        <img src="https://placehold.co/120x40/FFFFFF/8892B0?text=InnovaCorp" alt="Logo Cliente 1"
+                            class="h-8">
+                        <img src="https://placehold.co/120x40/FFFFFF/8892B0?text=Quantum" alt="Logo Cliente 2"
+                            class="h-8">
+                        <img src="https://placehold.co/120x40/FFFFFF/8892B0?text=MarketUP" alt="Logo Cliente 3"
+                            class="h-8">
+                        <img src="https://placehold.co/120x40/FFFFFF/8892B0?text=Logistics" alt="Logo Cliente 4"
+                            class="h-8">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Sección Contacto -->
+        <section id="contacto" class="py-20 bg-slate-900/50 section-fade-in">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold font-heading text-white mb-4">¿Tienes un proyecto en
+                        mente?</h2>
+                    <p class="text-dark-text max-w-2xl mx-auto mb-12">Hablemos de cómo podemos ayudarte a alcanzar tus
+                        objetivos. Describe tu idea y deja que nuestra IA te dé un punto de partida.</p>
+                </div>
+                <div class="max-w-xl mx-auto">
+                    <form action="https://formspree.io/f/mnnbqpqp" method="POST" class="space-y-6" onsubmit="return false;">
+                    
+                        <div>
+                            <label for="email" class="sr-only">Email</label>
+                            <input type="email" name="email" id="email" placeholder="Tu correo electrónico" required
+                                class="w-full bg-slate-800 border border-slate-700 rounded-md py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <div>
+                            <label for="message" class="sr-only">Mensaje</label>
+                            <textarea name="message" id="message" rows="5"
+                                placeholder="Cuéntanos sobre tu proyecto o idea..." required
+                                class="w-full bg-slate-800 border border-slate-700 rounded-md py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                        </div>
+                        <!-- Botones de acción -->
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button type="submit"
+                                class="bg-accent text-primary font-bold py-3 px-8 rounded hover:bg-accent-hover transition-all duration-300 text-lg">
+                                Enviar Mensaje
+                            </button>
+                            <button type="button" id="generate-ideas-button"
+                                class="flex items-center justify-center gap-2 bg-transparent border-2 border-accent text-accent font-bold py-3 px-8 rounded hover:bg-accent hover:text-primary transition-all duration-300 text-lg">
+                                ✨ Generar Ideas con IA
+                            </button>
+                        </div>
+                    </form>
+                    <!-- Contenedor para resultados de la IA -->
+                    <div class="mt-8 text-center">
+                        <div id="loading-spinner" class="hidden mx-auto loader"></div>
+                        <div id="ideas-result"
+                            class="hidden mt-4 bg-primary p-6 rounded-lg border border-slate-700 text-left">
+                            <!-- Las ideas generadas aparecerán aquí -->
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-12">
+                        <p class="text-dark-text">O contáctanos vía:</p>
+                        <a href="mailto:villamendozaerick@gmail.com"
+                            class="text-accent hover:underline mx-2">villamendozaerick@gmail.com</a>
+                        <span class="text-dark-text">|</span>
+                        <a href="https://wa.me/593939732297" target="_blank"
+                            class="text-accent hover:underline mx-2">WhatsApp</a>
+                    </div>   
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary py-8">
+        <div class="container mx-auto px-6 text-center text-dark-text">
+         <div class="flex justify-center space-x-6 mb-4">
+                <!-- Iconos de Redes Sociales -->
+               
+            </div>
+            <p>&copy; 2024 DevSpark. Todos los derechos reservados.</p>
+            <div class="mt-2 text-sm">
+                <a href="#" class="hover:text-accent transition-colors">Política de Privacidad</a>
+                <span class="mx-2">|</span>
+                <a href="#" class="hover:text-accent transition-colors">Términos de Servicio</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica para el menú móvil
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Lógica para animaciones de scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.section-fade-in').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- Lógica para la integración con Gemini API ---
+        const generateIdeasButton = document.getElementById('generate-ideas-button');
+        const messageTextarea = document.getElementById('message');
+        const ideasResultDiv = document.getElementById('ideas-result');
+        const loadingSpinner = document.getElementById('loading-spinner');
+
+        generateIdeasButton.addEventListener('click', async () => {
+            const userPrompt = messageTextarea.value;
+
+            if (!userPrompt.trim()) {
+                ideasResultDiv.innerHTML = '<p class="text-red-400">Por favor, describe tu proyecto o idea primero.</p>';
+                ideasResultDiv.classList.remove('hidden');
+                return;
+            }
+
+            // Mostrar spinner, ocultar resultado y deshabilitar botón
+            loadingSpinner.classList.remove('hidden');
+            ideasResultDiv.classList.add('hidden');
+            generateIdeasButton.disabled = true;
+            generateIdeasButton.classList.add('opacity-50', 'cursor-not-allowed');
+
+            try {
+                const apiKey = ""; // La API Key se gestiona en el entorno de ejecución
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                const systemPrompt = "Actúa como un consultor experto en soluciones de software de la empresa Nexus Digital. Basado en la descripción del cliente, genera 3 ideas de proyectos de software concisas y accionables que Nexus Digital podría desarrollar. Formatea la respuesta como una lista con viñetas (usando '*' o '-'). Sé breve, profesional y directo.";
+
+                const payload = {
+                    contents: [{ parts: [{ text: userPrompt }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Error de la API: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (text) {
+                    // Convertir markdown simple a HTML
+                    const htmlResult = text
+                        .split('\n')
+                        .map(line => line.trim())
+                        .filter(line => line)
+                        .map(line => {
+                            if (line.startsWith('* ') || line.startsWith('- ')) {
+                                return `<li class="ml-4">${line.substring(2)}</li>`;
+                            }
+                            return `<p>${line}</p>`;
+                        })
+                        .join('');
+                    ideasResultDiv.innerHTML = `<h4 class="font-bold text-accent mb-2">Aquí tienes algunas ideas iniciales:</h4><ul class="list-disc list-inside space-y-2 text-light-text">${htmlResult}</ul>`;
+                } else {
+                    throw new Error("No se recibió contenido válido de la API.");
+                }
+
+            } catch (error) {
+                console.error("Error al llamar a la API de Gemini:", error);
+                ideasResultDiv.innerHTML = '<p class="text-red-400">Lo sentimos, no pudimos generar ideas en este momento. Por favor, intenta de nuevo más tarde.</p>';
+            } finally {
+                // Ocultar spinner, mostrar resultado y habilitar botón
+                loadingSpinner.classList.add('hidden');
+                ideasResultDiv.classList.remove('hidden');
+                generateIdeasButton.disabled = false;
+                generateIdeasButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        });
+
+
+        function moveSlide(button, direction) {
+            const carousel = button.closest("div").querySelector("[data-carousel]");
+            const slides = carousel.children.length;
+            const slideWidth = carousel.children[0].offsetWidth;
+
+            let currentTransform = carousel.style.transform.replace("translateX(", "").replace("px)", "");
+            let currentIndex = currentTransform ? -parseInt(currentTransform) / slideWidth : 0;
+
+            let newIndex = currentIndex + direction;
+            if (newIndex < 0) newIndex = slides - 1;
+            if (newIndex >= slides) newIndex = 0;
+
+            carousel.style.transform = `translateX(-${newIndex * slideWidth}px)`;
+        }
+    </script>
+</body>
+
+</html>
